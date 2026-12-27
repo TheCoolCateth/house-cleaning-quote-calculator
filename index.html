@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free House Cleaning Quote Calculator | CleanQuote</title>
+<meta name="description" content="Estimate a house cleaning job in seconds. Enter team size, hours, hourly rate and extras to calculate a price per visit. Includes a deep clean example.">
+<link rel="canonical" href="https://thecoolcateth.github.io/house-cleaning-quote-calculator/">
+<meta property="og:title" content="Free House Cleaning Quote Calculator | CleanQuote">
+<meta property="og:type" content="website"><meta property="og:url" content="https://thecoolcateth.github.io/house-cleaning-quote-calculator/">
+<meta property="og:description" content="Price a cleaning visit using your own rates, crew hours and extras.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CleanQuote House Cleaning Quote Calculator","url":"https://thecoolcateth.github.io/house-cleaning-quote-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5% 40px;max-width:1100px;background:#f7f7ef;color:#113e35;font:17px/1.55 system-ui}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;font-size:15px;border-bottom:1px solid #ccd6ce}header b{font-size:22px;letter-spacing:-1px}a{color:inherit;text-underline-offset:4px}h1{font:normal clamp(40px,6vw,72px)/1.05 Georgia;letter-spacing:-.04em;margin:48px 0 12px}p{margin:0 0 22px}form{display:grid;grid-template-columns:1.3fr 1fr;background:white;border-radius:24px;overflow:hidden;box-shadow:0 10px 38px #1733250d;margin:34px 0 48px}section,aside{padding:clamp(20px,4vw,40px);min-width:0}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}.row{grid-column:1/-1}label,button,select,small{font:600 14px system-ui}label{min-width:0}input,button,select{border:1px solid #c5d4cd;border-radius:10px;background:white;color:inherit;padding:10px}input{display:block;width:100%;font-size:22px;margin-top:7px}button,select{cursor:pointer}button:hover{background:#ecf9dc}aside{background:#114c40;color:white;display:flex;flex-direction:column;justify-content:center}output{color:#d1fc98;font:normal clamp(38px,5vw,60px) Georgia;overflow-wrap:anywhere;margin:8px 0 20px}aside div{border-top:1px solid #ffffff40;padding-top:18px}article{max-width:710px;margin:auto}h2{font:normal 34px/1.16 Georgia;letter-spacing:-.02em}h3{font-size:18px;margin-bottom:6px}footer{border-top:1px solid #ccd6ce;border-bottom:none;margin-top:46px} @media(max-width:760px){form{grid-template-columns:100%}section{gap:15px}label{display:flex;flex-direction:column;justify-content:space-between}h1{margin-top:30px}}
+</style></head><body>
+<header><b>✦ CleanQuote</b><a href="#guide">How to price a visit ↓</a></header>
+<main><h1>House cleaning quote calculator</h1>
+<p>Use your own rates to estimate a single visit. Free to use, no sign-up required.</p>
+<form onsubmit="return false">
+<section><div class="row"><b>Job details</b><select aria-label="Currency"><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option><option>NZD</option><option>INR</option><option>PHP</option><option>ZAR</option></select></div>
+<label>Cleaners<input type="number" required min="1" max="100" value="2"></label>
+<label>Hours per cleaner<input type="number" required step=".01" min=".01" max="999" value="3"></label>
+<label>Hourly rate per cleaner<input type="number" required step=".01" min="0" max="99999" value="35"></label>
+<label>Extras per visit<input type="number" step=".01" min="0" max="99999" value="25"></label>
+<div class="row"><button type="reset">Reset example</button><small>Example rates are editable</small></div></section>
+<aside aria-live="polite"><small>Estimated price before tax</small><output>$235.00</output><div id="detail">6 labor hours · $210.00 labor + $25.00 extras</div></aside></form>
+<article id="guide"><h2>How to quote a house cleaning job</h2>
+<p>Walk through the rooms and list the tasks included in the visit. Estimate how long each person will work. Multiply the total labor hours by your hourly billing rate, then add any flat charges.</p>
+<h3>Worked example for a deep clean</h3><p>Two cleaners spend three hours each on a home. At $35 per labor hour, the cleaning costs $210. An extra $25 for the oven brings the estimate to <b>$235 before tax</b>. If the oven is already included in the three hours, leave out the extra charge.</p>
+<h3>Does a bigger crew cost more?</h3><p>One person working six hours and two people working three hours each both provide six labor hours. At the same hourly rate, the labor charge stays the same. Enter 1.5 for an hour and a half.</p>
+<h3>What should I put in the customer’s estimate?</h3><p>Include the visit date, rooms, tasks, exclusions, extras, applicable tax and how long the price is valid. For recurring work, show the first deep clean and the regular maintenance price separately.</p>
+<h3>Where do my numbers go?</h3><p>The calculator runs in this tab. It sends no job details to a server. Copy your total before leaving the page.</p></article></main>
+<footer>✦ CleanQuote <a href="https://github.com/TheCoolCateth/house-cleaning-quote-calculator">View project on GitHub ↗</a></footer>
+<script>
+const form=document.querySelector('form'),out=document.querySelector('output'),detail=document.querySelector('#detail');
+function update(){
+ if(!form.checkValidity()){out.value='—';detail.textContent='Check the highlighted values and complete all required fields.';return}
+ const [n,h,r,e]=Array.from(form.querySelectorAll('input'),i=>Number(i.value)),hours=n*Math.round(h*100),labor=Math.round(hours*Math.round(r*100)/100),extra=Math.round(e*100);
+ const money=c=>new Intl.NumberFormat('en',{style:'currency',currency:form.querySelector('select').value}).format(c/100);
+ out.value=money(labor+extra);detail.textContent=hours/100+' labor '+(hours===100?'hour':'hours')+' · '+money(labor)+' labor + '+money(extra)+' extras'
+}
+form.oninput=update;form.onreset=()=>setTimeout(update,0);update()
+</script></body></html>
